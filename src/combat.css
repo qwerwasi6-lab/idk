@@ -1,0 +1,124 @@
+
+*{box-sizing:border-box}
+html,body{
+ margin:0;width:100%;height:100%;overflow:hidden;
+ background:#101716;color:#eff1e9;font-family:Arial,Helvetica,sans-serif;
+ user-select:none
+}
+#world{position:fixed;inset:0;display:block}
+#hud{position:fixed;inset:0;pointer-events:none;display:none}
+#shade{
+ position:absolute;inset:0;
+ background:radial-gradient(ellipse,transparent 49%,#07100d55)
+}
+#blood{
+ position:absolute;inset:0;opacity:0;
+ background:radial-gradient(ellipse,transparent 32%,#a0180acd)
+}
+#scope{
+ position:absolute;inset:0;display:none;
+ background:radial-gradient(circle,transparent 29%,#050808ed 43%,#050808 76%)
+}
+#top{
+ position:absolute;left:50%;top:18px;transform:translateX(-50%);
+ display:flex;align-items:center;gap:6px;background:#101a1de0;
+ padding:10px 16px;border-bottom:2px solid #d9bd8155
+}
+.team{
+ width:95px;text-align:center;font-size:27px;
+ font-weight:900;color:#86d2ff
+}
+.team small{
+ font-size:9px;letter-spacing:3px;display:block;color:#c4d1ca
+}
+.enemy{color:#ff8669}
+.flag{
+ width:41px;height:41px;display:grid;place-items:center;
+ background:#85877b;font-size:18px;font-weight:900;
+ border:1px solid #ffffff26
+}
+#status{
+ position:absolute;left:22px;top:20px;
+ font:12px/1.8 Consolas,monospace;text-shadow:0 1px 4px #000
+}
+#perf,#debug{
+ position:absolute;right:24px;top:155px;
+ padding:17px 20px;background:#081313ed;color:#bce5c4;
+ border-left:3px solid #d8bf88;font:12px/1.7 Consolas,monospace;
+ white-space:pre;display:none
+}
+#debug{left:24px;right:auto;top:105px;color:#f2d59a}
+#mapbox{
+ position:absolute;left:24px;bottom:24px;
+ background:#101b1de5;padding:7px;border:1px solid #ffffff25
+}
+#map{display:block;width:175px;height:175px}
+#squad{
+ position:absolute;left:24px;bottom:227px;width:235px;
+ background:#101b1ddd;padding:14px 16px;font-size:11px;
+ border-left:3px solid #9bcda5
+}
+.member{
+ display:flex;justify-content:space-between;padding:7px 0;
+ border-bottom:1px solid #ffffff12
+}
+#weapon{
+ position:absolute;right:26px;bottom:26px;width:268px;padding:18px 21px;
+ background:linear-gradient(270deg,#0d171bef,#162125b8);
+ border-right:3px solid #d9bf88
+}
+.small{color:#b9cfc0;font-size:10px;font-weight:900;letter-spacing:2px}
+#hp,#ammo{font-size:37px;font-weight:900}
+#reserve{font-size:18px;color:#b9c8be}
+.track{height:4px;background:#ffffff25;margin:6px 0 13px}
+#health{height:100%;background:#a4dfaf}
+#reloadbar{height:100%;background:#d9bf88}
+#vehicle{
+ position:absolute;right:26px;bottom:267px;width:268px;
+ padding:15px 19px;background:#101b1dde;
+ font:12px/1.8 Consolas,monospace;display:none
+}
+#cross{position:absolute;left:50%;top:50%;width:0;height:0;--gap:7px}
+#cross i{position:absolute;background:#f9f7df;box-shadow:0 1px 2px black}
+#cross i:nth-child(1){width:9px;height:2px;right:var(--gap);top:-1px}
+#cross i:nth-child(2){width:9px;height:2px;left:var(--gap);top:-1px}
+#cross i:nth-child(3){width:2px;height:9px;bottom:var(--gap);left:-1px}
+#cross i:nth-child(4){width:2px;height:9px;top:var(--gap);left:-1px}
+#dot{
+ position:absolute;left:50%;top:50%;width:4px;height:4px;
+ border-radius:50%;background:#ff5640;
+ transform:translate(-50%,-50%);display:none
+}
+#hit{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ font-size:32px;opacity:0;text-shadow:0 1px 4px #000
+}
+#notice,#prompt,#action,#objective{
+ position:absolute;width:100%;text-align:center;font-weight:900;
+ letter-spacing:2px;text-shadow:0 2px 5px #000
+}
+#notice{top:23%;font-size:25px}
+#prompt{bottom:25%;font-size:13px}
+#action{bottom:18%;font-size:13px;color:#efd094}
+#objective{bottom:10%;font-size:14px}
+#feed{position:absolute;right:24px;top:80px;text-align:right}
+.event{
+ background:#101a1dd9;border-right:3px solid #d9bf88;
+ padding:9px 14px;font-size:12px;margin-bottom:5px
+}
+.marker{
+ position:absolute;transform:translate(-50%,-50%);text-align:center;
+ font-size:11px;font-weight:900;text-shadow:0 1px 5px #000;
+ white-space:nowrap
+}
+.marker b{
+ display:block;border:1px solid currentColor;background:#101a1dbb;
+ padding:5px 10px;font-size:18px;margin-bottom:4px
+}
+@media(max-height:760px){
+ #panel{transform:scale(.8);transform-origin:left center}
+ #mapbox,#squad{transform:scale(.8);transform-origin:left bottom}
+ #squad{bottom:190px}
+ #weapon,#vehicle{transform:scale(.83);transform-origin:right bottom}
+ #debug,#perf{font-size:10px}
+}
